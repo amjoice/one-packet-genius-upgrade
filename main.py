@@ -1,16 +1,21 @@
-import os
+from pathlib import Path
 
-ENTRY = (
-    "Whisk a yolk and a spoon of Kewpie mayo with the seasoning, "
-    "then stream in hot broth: it emulsifies into silky, golden, "
-    "tonkotsu-rich cream clinging to every springy noodle."
+# Revised: "slowly whisk" is the genius step -- tempering the yolk
+# gradually keeps it from scrambling, so the emulsion stays silky.
+ENTRY = " ".join(
+    [
+        "Beat a yolk with Kewpie mayo and the seasoning,",
+        "then slowly whisk in hot broth:",
+        "it emulsifies into silky, golden, tonkotsu-rich cream",
+        "that coats every springy noodle.",
+    ]
 )
 
 
-def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+def main() -> None:
+    output = Path("/output/entry.txt")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(ENTRY, encoding="utf-8")
 
 
 if __name__ == "__main__":
